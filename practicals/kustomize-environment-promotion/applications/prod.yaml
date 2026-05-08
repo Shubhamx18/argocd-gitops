@@ -1,0 +1,17 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: promotion-prod
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Shubhamx18/argocd-gitops.git
+    targetRevision: main
+    path: practicals/kustomize-environment-promotion/overlays/prod
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: promotion-prod
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
