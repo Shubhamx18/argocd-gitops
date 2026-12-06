@@ -1,0 +1,19 @@
+# Synthetic example for offline tests only. DO NOT apply.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: deliberately-unsafe
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://example.invalid/demo.git
+    targetRevision: main
+    path: overlays/prod
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: promotion-prod
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
